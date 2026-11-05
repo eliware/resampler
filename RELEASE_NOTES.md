@@ -1,5 +1,16 @@
 # Release Notes
 
+## 15.1.0 — 2026-11-05
+
+### Changed
+
+- Updated the package version to 15.1.0.
+- Updated `@eliware/test` to 15.1.0.
+
+### Fixed
+
+- Resumed stream reads after output backpressure.
+
 ## 15.0.1 — 2026-10-26
 
 ### Changed

@@ -67,7 +67,6 @@ export class Resampler extends Transform {
       const resume = this.resumeTransform;
       this.resumeTransform = null;
       resume();
-      return;
     }
     super._read(size);
   }

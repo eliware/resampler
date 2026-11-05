@@ -1,4 +1,5 @@
-import { Readable } from "node:stream";
+import { Readable, Transform } from "node:stream";
+import { jest } from "@jest/globals";
 import { Resampler } from "../src/resampler.mjs";
 
 function collect(stream) {
@@ -89,6 +90,22 @@ test("upsamples 24kHz mono to 48kHz stereo", async () => {
   const expected = (inBuf.length * (48000 * 2)) / (24000 * 1);
   const tolerance = 128; // bytes, up to 64 samples
   expect(Math.abs(outBuf.length - expected)).toBeLessThanOrEqual(tolerance);
+});
+
+test("calls the base read method after resuming output", () => {
+  const resampler = new Resampler({ inRate: 24000, outRate: 48000 });
+  const resume = jest.fn();
+  const baseRead = jest.spyOn(Transform.prototype, "_read");
+  resampler.resumeTransform = resume;
+
+  try {
+    resampler._read(16384);
+    expect(resume).toHaveBeenCalledTimes(1);
+    expect(baseRead).toHaveBeenCalledTimes(1);
+    expect(resampler.resumeTransform).toBeNull();
+  } finally {
+    baseRead.mockRestore();
+  }
 });
 
 test("volume option reduces amplitude", async () => {
