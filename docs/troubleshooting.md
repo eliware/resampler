@@ -4,6 +4,8 @@
 
 The filter needs sufficient input before it can write output. Input shorter than `filterWindow` frames can produce no output. Empty input produces no output.
 
+Check that the input contains raw PCM samples. Remove any WAV or other file header. Set `inRate` and `inChannels` to match the input data.
+
 ## The stream reports an incomplete PCM frame
 
 Check the input data and channel count. Mono input needs complete two-byte frames. Stereo input needs complete four-byte frames.
@@ -16,7 +18,7 @@ The filter waits for input before it writes output. It does not add output paddi
 ## The output sounds distorted
 
 Check that `inRate` matches the input rate. Check that `inChannels` matches the input layout.
-Keep `volume` from `0` to `1` to prevent output distortion. Negative values change signal polarity. Values above `1` can cause output distortion.
+Set `volume` from `0` to `1` to use a multiplier no greater than `1`. Negative values change signal polarity. Values above `1` can produce output values outside the signed 16-bit range.
 
 Confirm that the input is signed 16-bit little-endian PCM. The package does not convert sample formats. It clips output values to the signed 16-bit range.
 
@@ -33,8 +35,3 @@ Pass both `inRate` and `outRate`. Check that each option uses a number and that 
 ## The logger option causes an error
 
 Pass a logger that provides `error`, `warn`, `info`, `verbose`, `debug`, and `silly` methods. Install `@eliware/log` if your application needs the `createLogger` function.
-
-## Repository checks fail
-
-Use Node.js 26 or later. Run `npm ci`. Then run `npm test`.
-Read the first reported error. Correct that item.

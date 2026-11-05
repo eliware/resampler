@@ -41,6 +41,18 @@ The resampler uses these levels for creation, input, cache, and stream events:
 
 The logger also supports the `http` level, but the resampler does not write HTTP records. Each record includes a stable `event` field and safe operation details. The resampler does not log audio data, credentials, tokens, or error messages.
 
+| Event                        | Level     | Meaning                                           |
+| ---------------------------- | --------- | ------------------------------------------------- |
+| `resampler.created`          | `debug`   | The constructor created a resampler.              |
+| `resampler.input_pending`    | `silly`   | The chunk did not contain a complete frame.       |
+| `resampler.chunk`            | `verbose` | The stream processed an input chunk.              |
+| `resampler.filter_cache`     | `silly`   | The stream reported filter cache counts.          |
+| `resampler.flushed`          | `info`    | The stream processed its final input.             |
+| `resampler.incomplete_frame` | `warn`    | The final input ended inside a frame.             |
+| `resampler.flush_failed`     | `error`   | The stream failed while it processed final input. |
+
+Each record includes `component: "@eliware/resampler"`. Other fields describe rates, channel counts, input bytes, pending bytes, output samples, cache counts, or an error type. The record does not include PCM data or error messages.
+
 ## Channel maps
 
 Mono-to-mono output keeps one channel. Mono-to-stereo output copies one sample to both channels.

@@ -79,10 +79,21 @@ Read the [API guide](api.md#logging) for event names and levels.
 
 The npm package contains `src/`, `docs/`, `examples/`, and `specs/`. It also contains `README.md`, `AGENTS.md`, `LICENSE`, and `RELEASE_NOTES.md`.
 
-Import the public API from `@eliware/resampler`. Do not import files under `src/` from consumer code.
+Import the public API from `@eliware/resampler`. The package exports the `Resampler` class and the `ResamplerOptions` TypeScript interface from its root entrypoint. Do not import files under `src/` from consumer code.
 
-## Release limits
+## TypeScript
 
-The package processes PCM data that your application supplies. It does not capture or play audio. It does not connect to a network.
+The package includes TypeScript declarations. Import `ResamplerOptions` to type an options object:
 
-Run `npm run pack` in a source checkout to inspect package contents. Use the approved Operations release handoff before publication.
+```ts
+import { Resampler, type ResamplerOptions } from "@eliware/resampler";
+
+const options: ResamplerOptions = { inRate: 48000, outRate: 24000 };
+const resampler = new Resampler(options);
+```
+
+## Version and releases
+
+Install a published version from the npm registry. To pin a version, add its exact version to the install command, for example `npm install @eliware/resampler@15.0.1`.
+
+The release workflow accepts tags in `vMAJOR.MINOR.PATCH` format. It publishes only when the tag matches the version in `package.json`. The workflow runs `npm test` before it publishes the package with provenance.

@@ -23,23 +23,23 @@ A pure JavaScript, high-quality PCM audio resampler for Node.js. Converts s16le 
 
 ## Features
 
-Convert s16le PCM sample rates and channel layouts. Set output volume.
+Resample signed 16-bit little-endian PCM data. Change the sample rate, channel layout, and output level.
 
 ## Requirements
 
-Use Node.js 26 or later. Supply signed 16-bit little-endian PCM data.
+Use Node.js 26 or later. Supply raw signed 16-bit little-endian PCM data without a file header.
 
 ## Setup
 
-Run `npm install @eliware/resampler` to install the package.
+Run `npm install @eliware/resampler` in your Node.js project.
 
 ## Usage
 
-Create a `Resampler` stream and pass PCM data through it. Read the [user guide](docs/usage.md), [documentation index](docs/README.md), and [release notes](RELEASE_NOTES.md).
+Create a `Resampler` stream and pass PCM data through it. Read the [user guides](docs/README.md) and [release notes](RELEASE_NOTES.md).
 
 ## Development
 
-Read the [specifications index](specs/README.md) for repository requirements.
+Read [AGENTS.md](AGENTS.md) before you change repository files. See the [specifications index](specs/README.md) for repository requirements.
 
 ## Testing
 
@@ -47,23 +47,23 @@ Run `npm test` for aggregate validation.
 
 ## Troubleshooting
 
-Read the [troubleshooting guide](docs/troubleshooting.md) for common problems.
+Read the [troubleshooting guide](docs/troubleshooting.md) for input, output, and setup problems.
 
 ## Security
 
-Do not add credentials or private data to logger metadata.
+Keep credentials and private data out of Git and logger metadata.
 
 ## API
 
-Read the [API guide](docs/api.md) for options and stream behavior.
+Read the [API guide](docs/api.md) for options, channel mapping, logging, and stream behavior.
 
 ## Packaging
 
-The package includes `src/`, `docs/`, `examples/`, and `specs/`. Run `npm run pack` to check package contents. Use the approved Operations release handoff before publication.
+The npm package includes `src/`, `docs/`, `examples/`, and `specs/`. It also includes `README.md`, `AGENTS.md`, `LICENSE`, and `RELEASE_NOTES.md`.
 
 ## Examples
 
-Run `node examples/example.mjs`. Read [example guidance](examples/README.md).
+Read [example guidance](examples/README.md) for conversion and benchmark commands.
 
 ## Support
 
