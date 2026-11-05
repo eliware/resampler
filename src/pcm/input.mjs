@@ -1,3 +1,5 @@
+import { readPcmFrame } from "./frame-reader.mjs";
+
 export function readPcmInput(resampler, chunk) {
   if (!chunk.length) return 0;
   const input = Buffer.isBuffer(chunk)
@@ -15,7 +17,7 @@ export function readPcmInput(resampler, chunk) {
     const frame = Buffer.allocUnsafe(frameBytes);
     resampler.pending.copy(frame);
     input.copy(frame, resampler.pending.length, 0, needed);
-    readFrame(resampler, new DataView(frame.buffer, frame.byteOffset, frame.byteLength), 0);
+    readPcmFrame(resampler, new DataView(frame.buffer, frame.byteOffset, frame.byteLength), 0);
     resampler.pending = Buffer.alloc(0);
     offset = needed;
     completeBytes = frameBytes;
@@ -30,16 +32,9 @@ export function readPcmInput(resampler, chunk) {
     completeInput.byteLength,
   );
   for (let i = 0; i < chunkBytes / frameBytes; i++) {
-    readFrame(resampler, view, i * frameBytes);
+    readPcmFrame(resampler, view, i * frameBytes);
   }
   completeBytes += chunkBytes;
   resampler.pending = Buffer.from(input.subarray(offset + chunkBytes));
   return completeBytes;
-}
-
-function readFrame(resampler, view, frameOffset) {
-  for (let ch = 0; ch < resampler.inChannels; ch++) {
-    const value = view.getInt16(frameOffset + ch * 2, true);
-    resampler.buffers[ch].push(value / 32768);
-  }
 }

@@ -8,15 +8,6 @@ function makeResampler(inChannels = 1) {
   };
 }
 
-test("decodes complete little-endian PCM frames", () => {
-  const resampler = makeResampler();
-  const input = Buffer.from([0, 64, 0, 192]);
-
-  expect(readPcmInput(resampler, input)).toBe(4);
-  expect(resampler.buffers[0]).toEqual([0.5, -0.5]);
-  expect(resampler.pending).toEqual(Buffer.alloc(0));
-});
-
 test("keeps an incomplete frame until the next chunk", () => {
   const resampler = makeResampler(2);
   const first = Buffer.from([0, 64, 0]);

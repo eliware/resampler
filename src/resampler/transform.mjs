@@ -1,7 +1,6 @@
-import { mapChannels } from "../channel-mix.mjs";
-import { getFilterCoefficients } from "../filter.mjs";
 import { readPcmInput } from "../pcm/input.mjs";
 import { writePcmOutput } from "../pcm/output.mjs";
+import { convertSample } from "./sample-converter.mjs";
 
 const OUTPUT_BATCH_SAMPLES = 1024;
 
@@ -20,7 +19,6 @@ export function transformResampler(resampler, chunk, callback) {
   }
 
   let outSamples = [];
-  const weights = [];
   const hasOutput = () =>
     resampler.phase + resampler.filterWindow <=
     resampler.buffers[0].length - resampler.bufferOffset + Number.EPSILON;
@@ -58,29 +56,7 @@ export function transformResampler(resampler, chunk, callback) {
   let outputSamples = 0;
   const processOutput = () => {
     while (hasOutput()) {
-      const pos = resampler.phase;
-      const i0 = Math.floor(pos);
-      const fraction = pos - i0;
-      const { coefficients, hit } = getFilterCoefficients(
-        resampler.coefficientCache,
-        fraction,
-        resampler.cutoff,
-        resampler.filterWindow,
-      );
-      if (hit) resampler.cacheHits++;
-      else resampler.cacheMisses++;
-
-      weights.length = 0;
-      for (const [offset, weight] of coefficients) weights.push([i0 + offset, weight]);
-      const channelVals = [];
-      for (let ch = 0; ch < resampler.inChannels; ch++) {
-        let sum = 0;
-        for (const [k, weight] of weights) {
-          sum += (resampler.buffers[ch][k + resampler.bufferOffset] || 0) * weight;
-        }
-        channelVals.push(sum / coefficients.weightSum);
-      }
-      outSamples.push(...mapChannels(channelVals, resampler.inChannels, resampler.outChannels));
+      outSamples.push(...convertSample(resampler));
       outputSamples += resampler.outChannels;
       resampler.outputIndex++;
       resampler.phase =
