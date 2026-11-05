@@ -4,12 +4,15 @@
 
 ### Changed
 
-- Updated the package version to 15.1.0.
-- Updated `@eliware/test` to 15.1.0.
+- Updated the package and `@eliware/test` to 15.1.0. Refreshed dependency versions in the lockfile.
+- Added TypeScript usage, package contents, release version, and logger event details to the user guides.
+- Split PCM frame decoding and filtered sample conversion into focused modules with matching tests.
+- Reduced README.md and AGENTS.md to the content required by repository conventions.
 
 ### Fixed
 
-- Resumed stream reads after output backpressure.
+- Resumed PCM processing after a downstream reader drained output backpressure.
+- Clarified guidance for raw PCM input, output range, and incomplete frames.
 
 ## 15.0.1 — 2026-10-26
 
