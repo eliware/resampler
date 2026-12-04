@@ -14,15 +14,15 @@ Pipe signed 16-bit little-endian PCM data into the stream. Read PCM output from 
 
 ## Options
 
-| Option         | Required | Default | Rules                                                     |
-| -------------- | -------- | ------- | --------------------------------------------------------- |
-| `inRate`       | Yes      | None    | Finite number greater than 0 and at most 1,000,000.       |
-| `outRate`      | Yes      | None    | Finite number greater than 0 and at most 1,000,000.       |
-| `inChannels`   | No       | `1`     | `1` for mono or `2` for stereo.                           |
-| `outChannels`  | No       | `1`     | `1` for mono or `2` for stereo.                           |
-| `filterWindow` | No       | `8`     | Integer from `1` to `4096`. A larger value uses more CPU. |
-| `volume`       | No       | `1`     | Finite number. Negative values change signal polarity.    |
-| `logger`       | No       | Silent  | Logger from `@eliware/common/log` or a compatible logger. |
+| Option         | Required | Default | Rules                                                                               |
+| -------------- | -------- | ------- | ----------------------------------------------------------------------------------- |
+| `inRate`       | Yes      | None    | Finite number greater than 0 and at most 1,000,000.                                 |
+| `outRate`      | Yes      | None    | Finite number greater than 0 and at most 1,000,000.                                 |
+| `inChannels`   | No       | `1`     | `1` for mono or `2` for stereo.                                                     |
+| `outChannels`  | No       | `1`     | `1` for mono or `2` for stereo.                                                     |
+| `filterWindow` | No       | `8`     | Integer from `1` to `4096`. A larger value uses more CPU and delays initial output. |
+| `volume`       | No       | `1`     | Finite number. Negative values change signal polarity.                              |
+| `logger`       | No       | Silent  | Logger from `@eliware/common/log` or a compatible logger.                           |
 
 The constructor throws `TypeError` when a required rate is missing or an option has an invalid value. Rates must be finite numbers above `0` and at most `1,000,000`. The channel counts must be `1` or `2`. The filter window must be an integer from `1` to `4096`. The volume must be finite.
 
@@ -67,6 +67,8 @@ The stream buffers incomplete frames across chunks. It reports an error if the f
 ## Filter wait and output length
 
 The windowed-sinc filter waits until it has sufficient input before it writes output. It can produce no output before it receives sufficient input. It does not add output padding when the stream ends.
+
+The first output requires at least `2 * filterWindow` complete input frames. With the default value of `8`, provide at least `16` complete frames before the stream can write output.
 
 The filter window affects the output frame count. Use the stream output length for the exact frame count. Do not use a rate ratio to calculate an exact frame count.
 

@@ -2,7 +2,7 @@
 
 ## The stream emits no output
 
-The filter needs sufficient input before it can write output. Input shorter than `filterWindow` frames can produce no output. Empty input produces no output.
+The filter needs at least `2 * filterWindow` complete input frames before it can write the first output. The default value of `8` needs at least `16` complete frames. Empty input produces no output.
 
 Check that the input contains raw PCM samples. Remove any WAV or other file header. Set `inRate` and `inChannels` to match the input data.
 

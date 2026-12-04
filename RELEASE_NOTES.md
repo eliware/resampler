@@ -7,6 +7,7 @@
 - Upgrade `@eliware/test` to 17.0.0 and refresh the package lock.
 - Use default exports for internal source methods.
 - Replace `@eliware/log` with the `@eliware/common/log` entry point.
+- Document the initial filter wait and update the pinned install example.
 
 ## 15.1.0 — 2026-11-05
 
