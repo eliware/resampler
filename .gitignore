@@ -16,4 +16,5 @@ Thumbs.db
 generated/
 resampler-example-output/
 .env*
-!.env*.example
+!**/.env.example
+!.env.example

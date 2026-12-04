@@ -1,4 +1,4 @@
-import { transformResampler } from "../../src/resampler/transform.mjs";
+import transformResampler from "../../src/resampler/transform.mjs";
 import { Resampler } from "../../src/resampler.mjs";
 
 test("transforms PCM samples and calls the stream callback", () => {

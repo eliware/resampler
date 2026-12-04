@@ -1,8 +1,8 @@
 import { Transform } from "stream";
-import { createFilterCache } from "./filter.mjs";
-import { transformResampler } from "./resampler/transform.mjs";
-import { flushResampler } from "./resampler/flush.mjs";
-import { validateOptions } from "./validate-options.mjs";
+
+import transformResampler from "./resampler/transform.mjs";
+import flushResampler from "./resampler/flush.mjs";
+import validateOptions from "./validate-options.mjs";
 
 const noLog = () => {};
 const defaultLogger = Object.freeze({
@@ -43,7 +43,7 @@ export class Resampler extends Transform {
     this.volume = volume;
     this.logger = logger;
     this.pending = Buffer.alloc(0);
-    this.coefficientCache = createFilterCache();
+    this.coefficientCache = new Map();
     this.cacheHits = 0;
     this.cacheMisses = 0;
     this.logger.debug("Resampler created", {

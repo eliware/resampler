@@ -1,5 +1,4 @@
-import { createFilterCache } from "../../src/filter.mjs";
-import { convertSample } from "../../src/resampler/sample-converter.mjs";
+import convertSample from "../../src/resampler/sample-converter.mjs";
 
 function makeResampler({ buffers, inChannels, outChannels }) {
   return {
@@ -10,7 +9,7 @@ function makeResampler({ buffers, inChannels, outChannels }) {
     buffers,
     inChannels,
     outChannels,
-    coefficientCache: createFilterCache(),
+    coefficientCache: new Map(),
     cacheHits: 0,
     cacheMisses: 0,
   };

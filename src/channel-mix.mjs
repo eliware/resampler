@@ -1,4 +1,4 @@
-export function mapChannels(channelValues, inChannels, outChannels) {
+function mapChannels(channelValues, inChannels, outChannels) {
   if (inChannels === 2 && outChannels === 1) {
     return [(channelValues[0] + channelValues[1]) / 2];
   }
@@ -7,3 +7,5 @@ export function mapChannels(channelValues, inChannels, outChannels) {
   }
   return channelValues.slice(0, outChannels);
 }
+
+export default mapChannels;

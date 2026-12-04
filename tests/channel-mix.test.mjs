@@ -1,4 +1,4 @@
-import { mapChannels } from "../src/channel-mix.mjs";
+import mapChannels from "../src/channel-mix.mjs";
 
 test.each([
   [[0.25], 1, 1, [0.25]],

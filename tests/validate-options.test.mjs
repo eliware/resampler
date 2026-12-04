@@ -1,4 +1,4 @@
-import { validateOptions } from "../src/validate-options.mjs";
+import validateOptions from "../src/validate-options.mjs";
 
 test("accepts valid options", () => {
   expect(() =>

@@ -1,4 +1,4 @@
-import { flushResampler } from "../../src/resampler/flush.mjs";
+import flushResampler from "../../src/resampler/flush.mjs";
 import { Resampler } from "../../src/resampler.mjs";
 
 test("flushes the filter tail", () => {

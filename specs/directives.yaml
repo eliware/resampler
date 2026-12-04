@@ -1,7 +1,7 @@
-version: "15.0"
+version: "17.0"
 description: Local requirements for the Eliware PCM resampler library.
 directives:
-  - id: E-240.0
+  - id: E-220.0
     dos:
       - >-
         Convert signed 16-bit little-endian PCM between supported sample rates and mono or stereo

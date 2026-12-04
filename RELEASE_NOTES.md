@@ -1,5 +1,12 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-04
+
+### Changed
+
+- Upgrade `@eliware/test` to 17.0.0 and refresh the package lock.
+- Use default exports for internal source methods.
+
 ## 15.1.0 — 2026-11-05
 
 ### Changed

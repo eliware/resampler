@@ -7,11 +7,7 @@ function lanczosWindow(x, a) {
   return sinc(x / a);
 }
 
-export function createFilterCache() {
-  return new Map();
-}
-
-export function getFilterCoefficients(cache, fraction, cutoff, filterWindow) {
+function getFilterCoefficients(cache, fraction, cutoff, filterWindow) {
   const cacheKey = `${fraction}|${cutoff}|${filterWindow}`;
   let coefficients = cache.get(cacheKey);
   if (coefficients) return { coefficients, hit: true };
@@ -28,3 +24,5 @@ export function getFilterCoefficients(cache, fraction, cutoff, filterWindow) {
   if (cache.size < 4096) cache.set(cacheKey, coefficients);
   return { coefficients, hit: false };
 }
+
+export default getFilterCoefficients;

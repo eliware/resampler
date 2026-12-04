@@ -1,4 +1,4 @@
-import { createFilterCache, getFilterCoefficients } from "../src/filter.mjs";
+import getFilterCoefficients from "../src/filter.mjs";
 import { Resampler } from "../src/resampler.mjs";
 
 function collect(stream) {
@@ -11,7 +11,7 @@ function collect(stream) {
 }
 
 test("covers filter coefficient edge branches", () => {
-  const cache = createFilterCache();
+  const cache = new Map();
   const first = getFilterCoefficients(cache, 0, 1, 2);
   expect(first.hit).toBe(false);
   expect(first.coefficients[1][1]).toBe(1);
@@ -25,7 +25,7 @@ test("covers filter coefficient edge branches", () => {
 });
 
 test("keys cached coefficients by phase, cutoff, and filter window", () => {
-  const cache = createFilterCache();
+  const cache = new Map();
   const first = getFilterCoefficients(cache, 0.25, 1, 2);
   const changedCutoff = getFilterCoefficients(cache, 0.25, 0.5, 2);
   const changedWindow = getFilterCoefficients(cache, 0.25, 0.5, 3);

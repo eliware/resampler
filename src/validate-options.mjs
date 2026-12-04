@@ -1,14 +1,7 @@
 const MAX_SAMPLE_RATE = 1_000_000;
 const MAX_FILTER_WINDOW = 4096;
 
-export function validateOptions({
-  inRate,
-  outRate,
-  inChannels,
-  outChannels,
-  filterWindow,
-  volume,
-}) {
+function validateOptions({ inRate, outRate, inChannels, outChannels, filterWindow, volume }) {
   if (!Number.isFinite(inRate) || inRate <= 0 || inRate > MAX_SAMPLE_RATE) {
     throw new TypeError("inRate must be a finite number greater than 0 and at most 1000000");
   }
@@ -28,3 +21,5 @@ export function validateOptions({
     throw new TypeError("volume must be a finite number");
   }
 }
+
+export default validateOptions;

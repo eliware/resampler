@@ -1,4 +1,4 @@
-import { readPcmFrame } from "../../src/pcm/frame-reader.mjs";
+import readPcmFrame from "../../src/pcm/frame-reader.mjs";
 
 function makeResampler(inChannels) {
   return {

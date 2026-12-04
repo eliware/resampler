@@ -1,6 +1,6 @@
-import { readPcmFrame } from "./frame-reader.mjs";
+import readPcmFrame from "./frame-reader.mjs";
 
-export function readPcmInput(resampler, chunk) {
+function readPcmInput(resampler, chunk) {
   if (!chunk.length) return 0;
   const input = Buffer.isBuffer(chunk)
     ? chunk
@@ -38,3 +38,5 @@ export function readPcmInput(resampler, chunk) {
   resampler.pending = Buffer.from(input.subarray(offset + chunkBytes));
   return completeBytes;
 }
+
+export default readPcmInput;

@@ -1,4 +1,4 @@
-export function flushResampler(resampler, callback) {
+function flushResampler(resampler, callback) {
   if (resampler.pending.length) {
     resampler.logger.warn("Resampler input ended with an incomplete frame", {
       component: "@eliware/resampler",
@@ -45,3 +45,5 @@ export function flushResampler(resampler, callback) {
     callback(error);
   }
 }
+
+export default flushResampler;

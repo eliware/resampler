@@ -1,10 +1,10 @@
-import { readPcmInput } from "../pcm/input.mjs";
-import { writePcmOutput } from "../pcm/output.mjs";
-import { convertSample } from "./sample-converter.mjs";
+import readPcmInput from "../pcm/input.mjs";
+import writePcmOutput from "../pcm/output.mjs";
+import convertSample from "./sample-converter.mjs";
 
 const OUTPUT_BATCH_SAMPLES = 1024;
 
-export function transformResampler(resampler, chunk, callback) {
+function transformResampler(resampler, chunk, callback) {
   const completeBytes = readPcmInput(resampler, chunk);
   const inputBytes = completeBytes;
   if (completeBytes === 0) {
@@ -81,3 +81,5 @@ export function transformResampler(resampler, chunk, callback) {
 
   processOutput();
 }
+
+export default transformResampler;

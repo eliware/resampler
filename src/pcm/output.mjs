@@ -1,4 +1,4 @@
-export function writePcmOutput(resampler, samples) {
+function writePcmOutput(resampler, samples) {
   const output = Buffer.allocUnsafe(samples.length * 2);
   for (let i = 0; i < samples.length; i++) {
     const value = Math.max(-1, Math.min(1, samples[i] * resampler.volume));
@@ -6,3 +6,5 @@ export function writePcmOutput(resampler, samples) {
   }
   return output;
 }
+
+export default writePcmOutput;

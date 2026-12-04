@@ -1,7 +1,7 @@
-import { mapChannels } from "../channel-mix.mjs";
-import { getFilterCoefficients } from "../filter.mjs";
+import mapChannels from "../channel-mix.mjs";
+import getFilterCoefficients from "../filter.mjs";
 
-export function convertSample(resampler) {
+function convertSample(resampler) {
   const position = resampler.phase;
   const baseIndex = Math.floor(position);
   const fraction = position - baseIndex;
@@ -26,3 +26,5 @@ export function convertSample(resampler) {
 
   return mapChannels(channelValues, resampler.inChannels, resampler.outChannels);
 }
+
+export default convertSample;
