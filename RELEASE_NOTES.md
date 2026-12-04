@@ -4,10 +4,16 @@
 
 ### Changed
 
-- Upgrade `@eliware/test` to 17.0.0 and refresh the package lock.
+- Set the package version and update `@eliware/test` to 17.0.0.
+- Replace `@eliware/log` with `@eliware/common` 17.0.0 and update logger type imports.
 - Use default exports for internal source methods.
-- Replace `@eliware/log` with the `@eliware/common/log` entry point.
-- Document the initial filter wait and update the pinned install example.
+- Document that the first output needs at least `2 * filterWindow` complete input frames.
+- Update the package install example to use the latest published version, 15.1.0.
+- Add regression coverage for repeated output pauses.
+
+### Migration
+
+- Install `@eliware/common` to create loggers. Import `createLogger` from `@eliware/common/log`.
 
 ## 15.1.0 — 2026-11-05
 
