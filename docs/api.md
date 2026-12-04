@@ -22,13 +22,13 @@ Pipe signed 16-bit little-endian PCM data into the stream. Read PCM output from 
 | `outChannels`  | No       | `1`     | `1` for mono or `2` for stereo.                           |
 | `filterWindow` | No       | `8`     | Integer from `1` to `4096`. A larger value uses more CPU. |
 | `volume`       | No       | `1`     | Finite number. Negative values change signal polarity.    |
-| `logger`       | No       | Silent  | Logger from `@eliware/log` or a compatible logger.        |
+| `logger`       | No       | Silent  | Logger from `@eliware/common/log` or a compatible logger. |
 
 The constructor throws `TypeError` when a required rate is missing or an option has an invalid value. Rates must be finite numbers above `0` and at most `1,000,000`. The channel counts must be `1` or `2`. The filter window must be an integer from `1` to `4096`. The volume must be finite.
 
 ## Logging
 
-Pass a logger from `@eliware/log` with the `logger` option to receive structured records. The default logger writes no records. A compatible logger must provide the `error`, `warn`, `info`, `verbose`, `debug`, and `silly` methods.
+Pass a logger from `@eliware/common/log` with the `logger` option to receive structured records. The default logger writes no records. A compatible logger must provide the `error`, `warn`, `info`, `verbose`, `debug`, and `silly` methods.
 
 The resampler uses these levels for creation, input, cache, and stream events:
 

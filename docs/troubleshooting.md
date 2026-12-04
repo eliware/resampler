@@ -34,4 +34,4 @@ Pass both `inRate` and `outRate`. Check that each option uses a number and that 
 
 ## The logger option causes an error
 
-Pass a logger that provides `error`, `warn`, `info`, `verbose`, `debug`, and `silly` methods. Install `@eliware/log` if your application needs the `createLogger` function.
+Pass a logger that provides `error`, `warn`, `info`, `verbose`, `debug`, and `silly` methods. Install `@eliware/common` if your application needs the `createLogger` function.

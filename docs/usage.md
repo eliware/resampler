@@ -58,14 +58,14 @@ The resampler clips output to the signed 16-bit range. Read the [API guide](api.
 
 ## Set a logger
 
-Install `@eliware/log` when your application needs to create a logger. Pass the logger through the `logger` option.
+Install `@eliware/common` when your application needs to create a logger. Pass the logger through the `logger` option.
 
 ```sh
-npm install @eliware/log
+npm install @eliware/common
 ```
 
 ```js
-import { createLogger } from "@eliware/log";
+import { createLogger } from "@eliware/common/log";
 import { Resampler } from "@eliware/resampler";
 
 const logger = createLogger({ level: "info", format: "json" });
