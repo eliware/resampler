@@ -47,7 +47,7 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^17.0.0"
+    "@eliware/common": "^18.0.0"
   },
   "devDependencies": {
     "@eliware/test": "^18.0.0",
