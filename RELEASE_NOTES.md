@@ -1,5 +1,11 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-12
+
+### Changed
+
+- Update package description and keywords to match the approved metadata.
+
 ## 18.0.0 — 2026-12-11
 
 ### Changed

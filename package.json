@@ -1,21 +1,16 @@
 {
   "name": "@eliware/resampler",
-  "version": "18.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "A pure JavaScript, high-quality PCM audio resampler for Node.js. Converts s16le PCM between arbitrary sample rates and channel layouts (mono/stereo) with windowed-sinc filtering.",
+  "description": "Provides a Node.js stream library for resampling signed 16-bit PCM audio across sample rates and mono or stereo channels.",
   "keywords": [
-    "resampler",
-    "pcm",
     "audio",
-    "s16le",
-    "sample-rate",
-    "windowed-sinc",
+    "pcm",
+    "sample-rate-conversion",
+    "resampling",
     "nodejs",
-    "stereo",
-    "mono",
-    "pure-js",
-    "audio-processing",
-    "volume-control"
+    "javascript",
+    "transform-stream"
   ],
   "private": false,
   "publishConfig": {
@@ -47,10 +42,10 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^18.0.0"
+    "@eliware/common": "^19.0.0"
   },
   "devDependencies": {
-    "@eliware/test": "^18.0.0",
+    "@eliware/test": "^19.0.0",
     "typescript": "^7.0.2"
   },
   "jest": {
