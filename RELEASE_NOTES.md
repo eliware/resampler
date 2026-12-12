@@ -4,7 +4,9 @@
 
 ### Changed
 
-- Update package description and keywords to match the approved metadata.
+- Upgrade the logger dependency to `@eliware/common` 19.0.0.
+- Update the package description and keywords to match the approved metadata.
+- Update the pinned install example to the latest published version, 18.0.0.
 
 ## 18.0.0 — 2026-12-11
 

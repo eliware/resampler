@@ -94,6 +94,6 @@ const resampler = new Resampler(options);
 
 ## Version and releases
 
-Install a published version from the npm registry. To pin a version, add its exact version to the install command, for example `npm install @eliware/resampler@17.0.0`.
+Install a published version from the npm registry. To pin a version, add its exact version to the install command, for example `npm install @eliware/resampler@18.0.0`.
 
 The release workflow accepts tags in `vMAJOR.MINOR.PATCH` format. It publishes only when the tag matches the version in `package.json`. The workflow runs `npm test` before it publishes the package with provenance.
