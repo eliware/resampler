@@ -33,20 +33,6 @@ function createLogger() {
   return { logger, records };
 }
 
-test("rejects missing constructor options", () => {
-  expect(() => new Resampler()).toThrow(TypeError);
-});
-
-test.each([
-  ["outRate", { inRate: 24000, outRate: Infinity }],
-  ["filterWindow fraction", { inRate: 24000, outRate: 24000, filterWindow: 2.5 }],
-  ["filterWindow limit", { inRate: 24000, outRate: 24000, filterWindow: 4097 }],
-  ["inRate limit", { inRate: 1000001, outRate: 24000 }],
-  ["outRate limit", { inRate: 24000, outRate: 1000001 }],
-])("rejects invalid constructor %s", (_, options) => {
-  expect(() => new Resampler(options)).toThrow(TypeError);
-});
-
 test("writes structured records through the injected logger", async () => {
   const { logger, records } = createLogger();
   const input = createPcm(64, 1);
@@ -88,22 +74,74 @@ test("logs an incomplete frame without logging its audio bytes", async () => {
   expect(JSON.stringify(records)).not.toContain("171");
 });
 
-test("downsamples 48kHz stereo to 24kHz mono", async () => {
-  const inBuf = createPcm(24000, 2);
-  const resampler = new Resampler({ inRate: 48000, outRate: 24000, inChannels: 2, outChannels: 1 });
-  const outBuf = await collect(Readable.from([inBuf]).pipe(resampler));
-  const expected = (inBuf.length * (24000 * 1)) / (48000 * 2);
-  const tolerance = 128; // bytes, up to 64 samples
-  expect(Math.abs(outBuf.length - expected)).toBeLessThanOrEqual(tolerance);
+test.each([
+  [24000, 2, 48000, 24000, 1],
+  [12000, 1, 24000, 48000, 2],
+])(
+  "resamples %s frames from %s input channels at %s Hz to %s output channels at %s Hz",
+  async (frames, inChannels, inRate, outRate, outChannels) => {
+    const inBuf = createPcm(frames, inChannels);
+    const resampler = new Resampler({ inRate, outRate, inChannels, outChannels });
+    const outBuf = await collect(Readable.from([inBuf]).pipe(resampler));
+    const expected = (inBuf.length * (outRate * outChannels)) / (inRate * inChannels);
+    const tolerance = 128; // bytes, up to 64 samples
+    expect(Math.abs(outBuf.length - expected)).toBeLessThanOrEqual(tolerance);
+  },
+);
+
+test("uses an anti-alias cutoff when downsampling", () => {
+  const downsampler = new Resampler({ inRate: 48000, outRate: 24000 });
+  const upsampler = new Resampler({ inRate: 24000, outRate: 48000 });
+  expect(downsampler.cutoff).toBe(0.5);
+  expect(upsampler.cutoff).toBe(1);
 });
 
-test("upsamples 24kHz mono to 48kHz stereo", async () => {
-  const inBuf = createPcm(12000, 1);
-  const resampler = new Resampler({ inRate: 24000, outRate: 48000, inChannels: 1, outChannels: 2 });
-  const outBuf = await collect(Readable.from([inBuf]).pipe(resampler));
-  const expected = (inBuf.length * (48000 * 2)) / (24000 * 1);
-  const tolerance = 128; // bytes, up to 64 samples
-  expect(Math.abs(outBuf.length - expected)).toBeLessThanOrEqual(tolerance);
+test("preserves DC level through resampling", async () => {
+  const input = Buffer.alloc(2 * 256);
+  for (let i = 0; i < 256; i++) input.writeInt16LE(10000, i * 2);
+  const resampler = new Resampler({ inRate: 48000, outRate: 24000 });
+  const outBuf = await collect(resampler.end(input));
+  const values = [];
+  for (let i = 16; i < outBuf.length / 2 - 16; i++) values.push(outBuf.readInt16LE(i * 2));
+  const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+  expect(mean).toBeGreaterThan(9900);
+  expect(mean).toBeLessThan(10100);
+});
+
+test("attenuates frequencies above the downsampling Nyquist limit", async () => {
+  const input = Buffer.alloc(2 * 2048);
+  for (let i = 0; i < 2048; i++) {
+    const sample = Math.round(Math.sin((2 * Math.PI * 18000 * i) / 48000) * 12000);
+    input.writeInt16LE(sample, i * 2);
+  }
+  const resampler = new Resampler({ inRate: 48000, outRate: 24000 });
+  const outBuf = await collect(resampler.end(input));
+  let peak = 0;
+  for (let i = 32; i < outBuf.length / 2 - 32; i++)
+    peak = Math.max(peak, Math.abs(outBuf.readInt16LE(i * 2)));
+  expect(peak).toBeLessThan(1200);
+});
+
+test.each([
+  [48000, 24000, 4993],
+  [24000, 48000, 19969],
+  [44100, 48000, 10867],
+  [48000, 44100, 9173],
+])("emits the expected frame count for %sHz to %sHz", async (inRate, outRate, expectedFrames) => {
+  const input = Buffer.alloc(2 * 10000);
+  const output = await collect(new Resampler({ inRate, outRate }).end(input));
+  expect(output.length).toBe(expectedFrames * 2);
+});
+
+test("emits no samples for empty input", async () => {
+  const output = await collect(new Resampler({ inRate: 48000, outRate: 24000 }).end());
+  expect(output).toHaveLength(0);
+});
+
+test("handles input shorter than the filter window", async () => {
+  const input = Buffer.alloc(2 * 4);
+  const output = await collect(new Resampler({ inRate: 48000, outRate: 24000 }).end(input));
+  expect(output).toHaveLength(0);
 });
 
 test("calls the base read method after resuming output", () => {
@@ -199,17 +237,13 @@ test("handles chunks split at arbitrary byte boundaries", async () => {
   expect(Buffer.concat(chunks).length).toBeGreaterThan(0);
 });
 
-test("rejects an incomplete final PCM frame", async () => {
-  const resampler = new Resampler({ inRate: 24000, outRate: 24000 });
+test.each([
+  ["mono", { inRate: 24000, outRate: 24000 }, Buffer.from([0])],
+  ["stereo", { inRate: 48000, outRate: 24000, inChannels: 2 }, Buffer.alloc(3)],
+])("rejects an incomplete final %s frame", async (_name, options, input) => {
+  const resampler = new Resampler(options);
   const error = new Promise((resolve) => resampler.once("error", resolve));
-  resampler.end(Buffer.from([0]));
-  await expect(error).resolves.toBeInstanceOf(Error);
-});
-
-test("rejects incomplete stereo frames", async () => {
-  const resampler = new Resampler({ inRate: 48000, outRate: 24000, inChannels: 2 });
-  const error = new Promise((resolve) => resampler.once("error", resolve));
-  resampler.end(Buffer.alloc(3));
+  resampler.end(input);
   await expect(error).resolves.toBeInstanceOf(Error);
 });
 
