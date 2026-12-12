@@ -4,8 +4,7 @@
 
 ### Changed
 
-- Upgrade the package and `@eliware/test` to 18.0.0. Refresh locked dependency versions.
-- Align the local specification with Eliware Test v18.
+- Upgrade the runtime logger dependency to `@eliware/common` 18.0.0.
 
 ## 17.0.0 — 2026-12-04
 
