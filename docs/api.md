@@ -64,6 +64,8 @@ Each input frame contains one sample for each input channel. Each sample uses tw
 
 The stream buffers incomplete frames across chunks. It reports an error if the final input does not contain a complete frame.
 
+Splitting the same PCM input across chunks preserves the output sample positions during large downsampling too.
+
 ## Filter wait and output length
 
 The windowed-sinc filter waits until it has sufficient input before it writes output. It can produce no output before it receives sufficient input. It does not add output padding when the stream ends.
