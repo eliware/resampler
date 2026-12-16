@@ -24,7 +24,10 @@ function transformResampler(resampler, chunk, callback) {
     resampler.buffers[0].length - resampler.bufferOffset + Number.EPSILON;
 
   const finish = () => {
-    const drop = Math.floor(resampler.phase) - resampler.filterWindow;
+    const drop = Math.min(
+      Math.floor(resampler.phase) - resampler.filterWindow,
+      resampler.buffers[0].length - resampler.bufferOffset,
+    );
     if (drop > 0) {
       resampler.bufferOffset += drop;
       resampler.phase -= drop;

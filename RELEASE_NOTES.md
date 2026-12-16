@@ -7,6 +7,10 @@
 - Update `@eliware/common` and `@eliware/test` to 19.2.0.
 - Scope `glob` and `minimatch` overrides to `@eliware/test`.
 
+### Fixed
+
+- Preserve sample positions when streams split input during large downsampling.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed
