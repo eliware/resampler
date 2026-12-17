@@ -26,6 +26,8 @@ Pipe signed 16-bit little-endian PCM data into the stream. Read PCM output from 
 
 The constructor throws `TypeError` when a required rate is missing or an option has an invalid value. Rates must be finite numbers above `0` and at most `1,000,000`. The channel counts must be `1` or `2`. The filter window must be an integer from `1` to `4096`. The volume must be finite.
 
+The ratio of the input rate to the output rate must also be finite and greater than zero.
+
 ## Logging
 
 Pass a logger from `@eliware/common/log` with the `logger` option to receive structured records. The default logger writes no records. A compatible logger must provide the `error`, `warn`, `info`, `verbose`, `debug`, and `silly` methods.

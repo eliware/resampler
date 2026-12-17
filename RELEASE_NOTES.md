@@ -7,6 +7,10 @@
 - Update `@eliware/common` and `@eliware/test` to 20.0.0.
 - Update TypeScript to 7.1.2.
 
+### Fixed
+
+- Reject sample rate ratios outside the finite positive numeric range.
+
 ## 19.2.0 — 2026-12-16
 
 ### Changed

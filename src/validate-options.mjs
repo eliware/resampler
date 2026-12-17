@@ -8,6 +8,10 @@ function validateOptions({ inRate, outRate, inChannels, outChannels, filterWindo
   if (!Number.isFinite(outRate) || outRate <= 0 || outRate > MAX_SAMPLE_RATE) {
     throw new TypeError("outRate must be a finite number greater than 0 and at most 1000000");
   }
+  const ratio = inRate / outRate;
+  if (!Number.isFinite(ratio) || ratio === 0) {
+    throw new TypeError("Sample rate ratio must be finite and greater than 0");
+  }
   if (!Number.isInteger(inChannels) || ![1, 2].includes(inChannels)) {
     throw new TypeError("inChannels must be 1 or 2");
   }

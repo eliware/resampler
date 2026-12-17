@@ -35,3 +35,12 @@ test.each([
 ])("rejects invalid constructor options %#", (options) => {
   expect(() => new Resampler(options)).toThrow(TypeError);
 });
+
+test.each([
+  { inRate: Number.MIN_VALUE, outRate: 1000000 },
+  { inRate: 1000000, outRate: Number.MIN_VALUE },
+])("rejects sample rate ratios outside the numeric range %#", (options) => {
+  expect(() => new Resampler(options)).toThrow(
+    "Sample rate ratio must be finite and greater than 0",
+  );
+});
