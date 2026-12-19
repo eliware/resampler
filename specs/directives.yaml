@@ -1,4 +1,4 @@
-version: "20.1"
+version: "21.0"
 description: Local requirements for the Eliware PCM resampler library.
 directives:
   - id: E-220.0
