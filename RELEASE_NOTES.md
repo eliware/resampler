@@ -4,15 +4,11 @@
 
 ### Fixed
 
-- Compact processed PCM buffers during stream backpressure.
+- Compact processed PCM buffers when the output stream pauses.
 
 ### Changed
 
-- Remove the validation-only Dev target from Knit.
-
-- Document Enterprise Linux as the only supported platform.
-
-- Update `@eliware/common` and `@eliware/test` to 25.0.0.
+- Support Enterprise Linux only.
 
 ## 24.0.0 — 2026-12-20
 

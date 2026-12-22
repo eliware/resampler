@@ -30,7 +30,7 @@ Set `inChannels` and `outChannels` to `1` or `2`. Stereo-to-mono output uses the
 
 Check that both rates are finite values above `0` and at most `1,000,000`. Check that channel counts are `1` or `2`. Check that `filterWindow` is an integer from `1` to `4096`. Check that `volume` is finite.
 
-Pass both `inRate` and `outRate`. Check that each option uses a number and that the rate is not zero.
+Pass both `inRate` and `outRate`. Check that their ratio is finite and greater than zero.
 
 ## The logger option causes an error
 

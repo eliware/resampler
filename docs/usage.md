@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use Node.js 26 or later. Provide signed 16-bit little-endian PCM data without a header.
+Use Enterprise Linux with Node.js 26 or later. Provide signed 16-bit little-endian PCM data without a header.
 Set the input options to match the PCM data. The package does not decode audio files such as WAV or MP3.
 
 ## Install
