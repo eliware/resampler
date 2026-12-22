@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Remove the validation-only Dev target from Knit.
+
 - Document Enterprise Linux as the only supported platform.
 
 - Update `@eliware/common` and `@eliware/test` to 25.0.0.
