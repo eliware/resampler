@@ -2,6 +2,10 @@
 
 ## 25.0.0 — 2026-12-22
 
+### Fixed
+
+- Compact processed PCM buffers during stream backpressure.
+
 ### Changed
 
 - Remove the validation-only Dev target from Knit.

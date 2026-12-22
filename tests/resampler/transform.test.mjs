@@ -38,6 +38,23 @@ test("resumes a large transform when the readable side requests more data", () =
   expect(resampler.resumeTransform).toBeNull();
 });
 
+test("compacts processed input while the readable side applies backpressure", () => {
+  const resampler = new Resampler({ inRate: 48000, outRate: 4800 });
+  let writeComplete = false;
+
+  resampler.write(Buffer.alloc(1000000), () => {
+    writeComplete = true;
+  });
+
+  expect(writeComplete).toBe(false);
+  expect(resampler.resumeTransform).toEqual(expect.any(Function));
+  expect(resampler.bufferBase).toBeGreaterThanOrEqual(4096);
+  expect(resampler.bufferOffset).toBe(0);
+
+  while (resampler.read() !== null) {}
+  expect(writeComplete).toBe(true);
+});
+
 test("preserves sample positions across chunks during large downsampling", async () => {
   const input = Buffer.alloc(40000);
   for (let i = 0; i < 20000; i++) input.writeInt16LE(i, i * 2);

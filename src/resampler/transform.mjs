@@ -23,7 +23,7 @@ function transformResampler(resampler, chunk, callback) {
     resampler.phase + resampler.filterWindow <=
     resampler.buffers[0].length - resampler.bufferOffset + Number.EPSILON;
 
-  const finish = () => {
+  const compactBuffers = () => {
     const drop = Math.min(
       Math.floor(resampler.phase) - resampler.filterWindow,
       resampler.buffers[0].length - resampler.bufferOffset,
@@ -39,7 +39,10 @@ function transformResampler(resampler, chunk, callback) {
           resampler.filterWindow + resampler.outputIndex * resampler.ratio - resampler.bufferBase;
       }
     }
+  };
 
+  const finish = () => {
+    compactBuffers();
     resampler.logger.verbose("Resampler processed input", {
       component: "@eliware/resampler",
       event: "resampler.chunk",
@@ -72,6 +75,7 @@ function transformResampler(resampler, chunk, callback) {
         const output = writePcmOutput(resampler, outSamples);
         outSamples = [];
         if (!resampler.push(output)) {
+          compactBuffers();
           resampler.resumeTransform = processOutput;
           return;
         }
