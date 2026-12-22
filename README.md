@@ -27,7 +27,7 @@ Resample signed 16-bit little-endian PCM data. Change the sample rate, channel l
 
 ## Requirements
 
-Use Node.js 26 or later. Supply raw signed 16-bit little-endian PCM data without a file header.
+Enterprise Linux is the only supported platform. Use Node.js 26 or later. Supply raw signed 16-bit little-endian PCM data without a file header.
 
 ## Setup
 

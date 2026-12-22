@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Document Enterprise Linux as the only supported platform.
+
 - Update `@eliware/common` and `@eliware/test` to 25.0.0.
 
 ## 24.0.0 — 2026-12-20
