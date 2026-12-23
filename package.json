@@ -1,6 +1,6 @@
 {
   "name": "@eliware/resampler",
-  "version": "25.0.0",
+  "version": "25.0.1",
   "type": "module",
   "description": "Provides a Node.js stream library for resampling signed 16-bit PCM audio across sample rates and mono or stereo channels.",
   "keywords": [
@@ -42,7 +42,7 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^25.0.0"
+    "@eliware/common": "^25.0.1"
   },
   "devDependencies": {
     "@eliware/test": "^25.0.0",

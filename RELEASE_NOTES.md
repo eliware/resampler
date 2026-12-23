@@ -1,5 +1,11 @@
 # Release Notes
 
+## 25.0.1 — 2026-12-23
+
+### Changed
+
+- Update `@eliware/common` to 25.0.1 for password and token redaction.
+
 ## 25.0.0 — 2026-12-22
 
 ### Fixed
