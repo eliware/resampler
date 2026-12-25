@@ -1,5 +1,12 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- Update `@eliware/common` and `@eliware/test` to 26.0.0.
+- Use lowercase eliware project names in reader-facing prose.
+
 ## 25.0.1 — 2026-12-23
 
 ### Changed
@@ -117,9 +124,9 @@
 
 ### Changed
 
-- Updated the package to v15.0.0 and aligned the local specification with Eliware Test v15.
+- Updated the package to v15.0.0 and aligned the local specification with eliware test v15.
 - Updated `@eliware/log` and `@eliware/test` to v15.0.0 and refreshed the lockfile.
-- Updated repository guidance to match Eliware Test v15 requirements.
+- Updated repository guidance to match eliware test v15 requirements.
 - Aligned release guidance with the Operations release handoff.
 
 ## 14.0.0 — 2026-10-21
@@ -167,7 +174,7 @@
 - Moved the benchmark and type-check fixture into their current directories.
 - Updated the README, benchmark guide, examples, package files, and repository guidance.
 - Replaced the Node.js workflow with separate validation and publish workflows.
-- Updated the license copyright notice to Eliware, 2026.
+- Updated the license copyright notice to eliware, 2026.
 
 ### Fixed
 

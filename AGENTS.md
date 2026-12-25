@@ -2,7 +2,7 @@
 
 ## Project
 
-Eliware maintains `@eliware/resampler`, a Node.js library for PCM audio resampling.
+eliware maintains `@eliware/resampler`, a Node.js library for PCM audio resampling.
 
 ## Scope and boundaries
 
