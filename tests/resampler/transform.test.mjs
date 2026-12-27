@@ -15,6 +15,21 @@ test("transforms PCM samples and calls the stream callback", () => {
   expect(resampler.read()).toBeInstanceOf(Buffer);
 });
 
+test("writes a final partial output batch", () => {
+  const resampler = new Resampler({ inRate: 24000, outRate: 24000, filterWindow: 1 });
+  transformResampler(resampler, Buffer.alloc(8), () => {});
+  expect(resampler.read()).toBeInstanceOf(Buffer);
+});
+
+test("finishes without output when the filter has no complete sample", () => {
+  const resampler = new Resampler({ inRate: 24000, outRate: 24000 });
+  let calls = 0;
+  const callback = () => calls++;
+  transformResampler(resampler, Buffer.alloc(2), callback);
+  expect(calls).toBe(1);
+  expect(resampler.read()).toBeNull();
+});
+
 test("resumes a large transform when the readable side requests more data", () => {
   const resampler = new Resampler({ inRate: 24000, outRate: 48000 });
   let writeComplete = false;
@@ -36,6 +51,18 @@ test("resumes a large transform when the readable side requests more data", () =
   expect(writeComplete).toBe(true);
   expect(backpressureCount).toBeGreaterThan(1);
   expect(resampler.resumeTransform).toBeNull();
+});
+
+test("completes a large transform during incremental asynchronous reads", async () => {
+  const resampler = new Resampler({ inRate: 24000, outRate: 48000 });
+  const input = Buffer.alloc(40000);
+  const writeComplete = new Promise((resolve) => resampler.end(input, resolve));
+  let outputBytes = 0;
+
+  for await (const chunk of resampler) outputBytes += chunk.length;
+
+  await writeComplete;
+  expect(outputBytes).toBeGreaterThan(0);
 });
 
 test("compacts processed input while the readable side applies backpressure", () => {
